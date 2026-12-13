@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة القرض والأقساط — احسب قسطك الشهري بالجنيه</title>
+<meta name="description" content="حاسبة قرض بالجنيه المصري: اكتب مبلغ القرض ونسبة الفايدة السنوية والمدة، واعرف القسط الشهري وإجمالي الفايدة وإجمالي اللي هتدفعه، مع جدول سداد سنة بسنة وشرح طريقة الحساب.">
+<link rel="canonical" href="https://modykray.github.io/hisab/">
+<meta name="theme-color" content="#0e7c66">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حسابك">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="حاسبة القرض والأقساط — احسب قسطك الشهري بالجنيه">
+<meta property="og:description" content="اكتب المبلغ ونسبة الفايدة والمدة، واعرف القسط الشهري وإجمالي الفايدة وإجمالي المدفوع، مع جدول سداد سنة بسنة.">
+<meta property="og:url" content="https://modykray.github.io/hisab/">
+<meta property="og:image" content="https://modykray.github.io/hisab/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة القرض والأقساط — احسب قسطك الشهري بالجنيه">
+<meta name="twitter:description" content="اكتب المبلغ ونسبة الفايدة والمدة، واعرف القسط الشهري وإجمالي الفايدة.">
+<meta name="twitter:image" content="https://modykray.github.io/hisab/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#141a1f; --muted:#5b6875;
+  --line:#dfe5ea; --accent:#0e7c66; --accent-ink:#0a5b4b; --accent-soft:#e7f4f0;
+  --warn:#8a4b00; --warn-soft:#fff4e2; --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:17px; line-height:1.7;
+}
+.wrap{max-width:620px; margin:0 auto; padding:16px 16px 48px}
+header.top{padding:20px 0 12px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; color:var(--accent-ink); font-size:15px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+h1{font-size:clamp(24px,6vw,30px); line-height:1.35; margin:10px 0 6px}
+.lede{margin:0 0 18px; color:var(--muted); font-size:16px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:0 0 14px}
+label{display:block; font-weight:600; font-size:15px; margin:0 0 6px}
+.hint{font-weight:400; color:var(--muted); font-size:13px}
+input[type=number]{
+  width:100%; font:inherit; font-size:17px; padding:12px 14px; border:1px solid var(--line);
+  border-radius:10px; background:#fff; color:var(--ink); direction:ltr; text-align:right;
+}
+input[type=number]:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent)}
+.field{margin:0 0 14px}
+.row{display:flex; gap:10px}
+.row .field{flex:1 1 0}
+.unit{display:flex; gap:0; border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.unit button{
+  flex:1 1 0; font:inherit; font-size:15px; padding:12px 6px; border:0; background:#fff;
+  color:var(--muted); cursor:pointer;
+}
+.unit button[aria-pressed=true]{background:var(--accent); color:#fff; font-weight:700}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0}
+.chips button{
+  font:inherit; font-size:14px; padding:7px 12px; border:1px solid var(--line);
+  background:#fff; border-radius:999px; color:var(--ink); cursor:pointer;
+}
+.chips button:hover{border-color:var(--accent); color:var(--accent-ink)}
+.go{
+  width:100%; font:inherit; font-size:18px; font-weight:700; padding:14px;
+  background:var(--accent); color:#fff; border:0; border-radius:12px; cursor:pointer; margin-top:4px;
+}
+.go:hover{background:var(--accent-ink)}
+.err{color:#a11; font-size:14px; margin:8px 0 0; min-height:0}
+.result{padding:18px 16px}
+.result .k{font-size:15px; color:var(--muted); margin:0}
+.big{
+  font-size:clamp(34px,10vw,44px); font-weight:800; color:var(--accent-ink);
+  line-height:1.2; margin:2px 0 2px; letter-spacing:-.5px;
+  font-variant-numeric:tabular-nums;
+}
+.big .cur{font-size:.45em; font-weight:600; color:var(--muted); margin-inline-start:6px}
+.split{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.split div{background:#f8fafb; border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+.split .k{font-size:13px; color:var(--muted); margin:0}
+.split .v{font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; margin:2px 0 0}
+.split .v small{font-size:12px; font-weight:500; color:var(--muted)}
+h2{font-size:20px; margin:26px 0 10px; line-height:1.4}
+h3{font-size:17px; margin:18px 0 6px}
+p{margin:0 0 12px}
+.small{font-size:14px; color:var(--muted)}
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px}
+table{border-collapse:collapse; width:100%; font-size:13.5px; font-variant-numeric:tabular-nums}
+th,td{padding:9px 7px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
+th:first-child,td:first-child{width:56px}
+thead th{background:#f1f5f7; font-size:13px; font-weight:700; color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700; background:#f8fafb}
+.math{background:#f8fafb; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:15px}
+.math .step{margin:0 0 12px}
+.math .step:last-child{margin-bottom:0}
+.math .lab{color:#33404b}
+.math .eq{direction:ltr; text-align:right; font-weight:700; color:var(--accent-ink); font-variant-numeric:tabular-nums; font-size:16px; margin-top:2px; letter-spacing:.2px}
+.flat{background:var(--warn-soft); border:1px solid #f0d9b5; border-radius:12px; padding:14px}
+.flat h3{margin:0 0 6px; color:var(--warn)}
+.flat .tag{display:inline-block; background:#fff; border:1px solid #f0d9b5; border-radius:999px; padding:2px 10px; font-size:13px; color:var(--warn); margin-bottom:8px}
+details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 14px; margin:0 0 8px}
+details summary{cursor:pointer; font-weight:600; padding:12px 0; font-size:16px; list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+"; color:var(--accent); font-weight:800; margin-inline-end:8px}
+details[open] summary::before{content:"−"}
+details .ans{padding:0 0 12px; color:#33404b}
+footer{margin-top:28px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px}
+footer p{margin:0 0 6px}
+a{color:var(--accent-ink)}
+@media (max-width:380px){
+  .split{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand"><span class="dot"></span>حسابك — حاسبات مالية بالعربي</div>
+  <h1>حاسبة القرض والأقساط</h1>
+  <p class="lede">اكتب مبلغ القرض ونسبة الفايدة السنوية والمدة، واعرف القسط الشهري وإجمالي اللي هتدفعه في الآخر.</p>
+</header>
+
+<main>
+<section class="card" aria-label="بيانات القرض">
+  <div class="field">
+    <label for="amount">مبلغ القرض <span class="hint">(بالجنيه المصري)</span></label>
+    <input id="amount" type="number" inputmode="numeric" min="1" step="1000" value="100000" autocomplete="off">
+    <p class="small" id="amountHint" style="margin:6px 0 0">= 100,000 جنيه</p>
+  </div>
+
+  <div class="field">
+    <label for="rate">نسبة الفايدة السنوية <span class="hint">(%)</span></label>
+    <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.25" value="24" autocomplete="off">
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="term">المدة</label>
+      <input id="term" type="number" inputmode="numeric" min="1" step="1" value="36" autocomplete="off">
+    </div>
+    <div class="field" style="flex:0 0 132px">
+      <label>الوحدة</label>
+      <div class="unit" role="group" aria-label="وحدة المدة">
+        <button type="button" id="u-m" aria-pressed="true">شهور</button>
+        <button type="button" id="u-y" aria-pressed="false">سنين</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="chips" aria-label="مدد سريعة">
+    <button type="button" data-months="12">سنة</button>
+    <button type="button" data-months="24">سنتين</button>
+    <button type="button" data-months="36">3 سنين</button>
+    <button type="button" data-months="60">5 سنين</button>
+  </div>
+
+  <p class="err" id="err" role="status" aria-live="polite"></p>
+  <button type="button" class="go" id="calc">احسب القسط</button>
+</section>
+
+<section class="card result" id="out" aria-live="polite" aria-label="النتيجة">
+  <p class="k">القسط الشهري</p>
+  <p class="big"><span id="monthly">3,923.29</span><span class="cur">جنيه</span></p>
+  <p class="small" id="termNote">على 36 شهر (3 سنين)</p>
+
+  <div class="split">
+    <div>
+      <p class="k">إجمالي المدفوع</p>
+      <p class="v"><span id="total">141,238.27</span> <small>جنيه</small></p>
+    </div>
+    <div>
+      <p class="k">إجمالي الفايدة</p>
+      <p class="v"><span id="interest">41,238.27</span> <small>جنيه</small></p>
+    </div>
+  </div>
+  <p class="small" id="interestPct" style="margin:12px 0 0">الفايدة لوحدها حوالي 41.2 بالميّة من مبلغ القرض.</p>
+</section>
+
+<h2>جدول السداد سنة بسنة</h2>
+<div class="tblwrap">
+  <table id="sched">
+    <thead>
+      <tr><th>السنة</th><th>منها فايدة</th><th>منها أصل</th><th>الباقي</th></tr>
+    </thead>
+    <tbody></tbody>
+    <tfoot></tfoot>
+  </table>
+</div>
+<p class="small" id="schedNote">الأرقام بالجنيه. الباقي = اللي لسه عليك من مبلغ القرض في آخر السنة.</p>
+
+<h2>إزاي الرقم ده طلع؟</h2>
+<div class="math" id="math"></div>
+<p class="small">دي طريقة الفايدة المتناقصة: الفايدة بتتحسب كل شهر على الرصيد اللي فاضل من القرض، مش على المبلغ كله من أول يوم.</p>
+
+<h2>ولو حسبتها بالفايدة الثابتة (فلات)؟</h2>
+<div class="flat">
+  <span class="tag">طريقة مختلفة وليست نفس الحساب</span>
+  <h3>الفايدة الثابتة بتطلع أغلى</h3>
+  <p>في طريقة الفلات، الفايدة بتتحسب على المبلغ الأصلي كله طول المدة، مش على الرصيد اللي بيقل. يعني بتدفع فايدة على فلوس مش عليك خلاص.</p>
+  <p id="flatOut" class="eq" style="margin:0; font-size:16px"></p>
+</div>
+
+<h2>أسئلة بتتكرر</h2>
+
+<details>
+  <summary>القسط الشهري معناه إيه بالظبط؟</summary>
+  <div class="ans">هو المبلغ الثابت اللي هتدفعه كل شهر لحد آخر الشهر الأخير. جوّاه حاجتين: جزء بيروح للفايدة، وجزء بيروح لأصل القرض. في أول الشهور الجزء الأكبر بيروح للفايدة، وكل شهر الفايدة بتقل والأصل بيزيد، والقسط نفسه بيفضل ثابت.</div>
+</details>
+
+<details>
+  <summary>ليه إجمالي المدفوع أكبر من مبلغ القرض؟</summary>
+  <div class="ans">لأنك بتدفع فلوس استخدام الفلوس. لو خدت 100 ألف ورجّعت 141 ألف، الفرق 41 ألف هو تمن إن حد سلفك المبلغ ده 3 سنين. كل ما المدة تطول أو النسبة تعلى، الفرق يكبر.</div>
+</details>
+
+<details>
+  <summary>إيه الفرق بين الفايدة المتناقصة والفايدة الثابتة؟</summary>
+  <div class="ans">المتناقصة بتحسب الفايدة على الرصيد الباقي، فبتقل كل شهر. الثابتة (فلات) بتحسبها على المبلغ الأصلي كله طول المدة. عشان كده نفس النسبة المكتوبة في الفلات بتطلع فايدة حقيقية أعلى بكتير، وممكن توصل لضعف النسبة تقريبًا في المدد الطويلة. قبل أي تمويل، اسأل البنك: النسبة متناقصة ولا ثابتة؟ وإيه معدل النسبة السنوي (APR)؟</div>
+</details>
+
+<details>
+  <summary>الحاسبة بتشمل الرسوم الإدارية والتأمين؟</summary>
+  <div class="ans">لأ. الحاسبة بتحسب القسط والفايدة على المبلغ والنسبة اللي انت كتبتهم بس. في الواقع ممكن يزيد عليك مصاريف فتح حساب، أو تأمين على الحياة إجباري، أو دمغة، أو عمولة. اطلب من البنك "إجمالي المبلغ المدفوع" مكتوب في العرض، وقارن بيه.</div>
+</details>
+
+<details>
+  <summary>لو حبيت أسدد القرض بدري؟</summary>
+  <div class="ans">ساعتها بتدفع الرصيد المتبقي من الأصل، وممكن يبقى فيه غرامة سداد مبكر أو فايدة على جزء من المدة. اسأل عن شرط السداد المبكر قبل التوقيع، لأنه بيختلف من بنك لبنك ومن عقد لعقد.</div>
+</details>
+
+<details>
+  <summary>النسبة اللي بكتبها هي اللي هيدفعها البنك؟</summary>
+  <div class="ans">دي نسبة تقديرية بتكتبها انت. النسبة الفعلية بتتحدد حسب البنك والمنتج وتاريخك الائتماني والضمانات. استخدم الحاسبة للمقارنة والتخطيط، وبعدها خد العرض المكتوب من البنك وحطه هنا تاني.</div>
+</details>
+
+<details>
+  <summary>ليه القسط ثابت مع إن الفايدة بتقل؟</summary>
+  <div class="ans">عشان البنك بيوزع المبلغ بطريقة تخلي مجموع القسط واحد كل شهر. في أول القرض بتدفع فايدة أكتر وأصل أقل، وفي الآخر العكس. مجموع الاتنين بيفضل نفس الرقم.</div>
+</details>
+
+</main>
+
+<footer>
+  <p>حسابك — حاسبات مالية بالعربي. مفيش تسجيل، ومفيش تتبع، ومفيش إعلانات لسه.</p>
+  <p>الأرقام تقديرية للاستخدام الشخصي ومش عرض تمويل من أي جهة. العرض الرسمي هو اللي بيفضل الأساس.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"حاسبة القرض والأقساط",
+      "url":"https://modykray.github.io/hisab/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any",
+      "inLanguage":"ar",
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},
+      "description":"حاسبة قرض بالجنيه المصري تحسب القسط الشهري وإجمالي الفايدة وإجمالي المدفوع، مع جدول سداد سنة بسنة."
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"ليه إجمالي المدفوع أكبر من مبلغ القرض؟","acceptedAnswer":{"@type":"Answer","text":"لأن الفايدة بتتضاف على المبلغ طول المدة. الفرق بين إجمالي المدفوع ومبلغ القرض هو تمن استخدام الفلوس، وبيكبر كل ما المدة أو النسبة تزيد."}},
+        {"@type":"Question","name":"إيه الفرق بين الفايدة المتناقصة والفايدة الثابتة؟","acceptedAnswer":{"@type":"Answer","text":"المتناقصة بتحسب الفايدة على الرصيد الباقي فبتقل كل شهر، والثابتة (فلات) بتحسبها على المبلغ الأصلي كله طول المدة، فبتطلع فايدة حقيقية أعلى."}},
+        {"@type":"Question","name":"الحاسبة بتشمل الرسوم الإدارية والتأمين؟","acceptedAnswer":{"@type":"Answer","text":"لأ، الحاسبة بتحسب الفايدة على المبلغ والنسبة والمدة بس. الرسوم الإدارية والتأمين والدمغة بتتضاف في العرض الرسمي من البنك."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var amountEl = document.getElementById('amount');
+  var rateEl = document.getElementById('rate');
+  var termEl = document.getElementById('term');
+  var uM = document.getElementById('u-m');
+  var uY = document.getElementById('u-y');
+  var errEl = document.getElementById('err');
+  var unit = 'm';
+
+  function nf(n, d){
+    return Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function money(n){ return nf(n, 2); }
+  function trim(n, d){
+    var s = Number(n).toFixed(d);
+    if (s.indexOf('.') > -1) { s = s.replace(/0+$/, '').replace(/\.$/, ''); }
+    return s;
+  }
+
+  function setUnit(u){
+    unit = u;
+    uM.setAttribute('aria-pressed', String(u === 'm'));
+    uY.setAttribute('aria-pressed', String(u === 'y'));
+    var v = parseFloat(termEl.value);
+    if (!isNaN(v) && v > 0) {
+      if (u === 'y') { termEl.value = Math.max(1, Math.round(v / 12)); }
+      else { termEl.value = Math.max(1, Math.round(v * 12)); }
+    }
+    render();
+  }
+
+  function read(){
+    var P = parseFloat(amountEl.value);
+    var annual = parseFloat(rateEl.value);
+    var t = parseFloat(termEl.value);
+    if (isNaN(P) || P <= 0) return {err:'اكتب مبلغ قرض أكبر من صفر.'};
+    if (isNaN(annual) || annual < 0) return {err:'نسبة الفايدة لازم تكون صفر أو أكبر.'};
+    if (annual > 100) return {err:'نسبة الفايدة فوق 100% سنويًا؟ راجع الرقم.'};
+    if (isNaN(t) || t <= 0) return {err:'اكتب مدة أكبر من صفر.'};
+    var months = (unit === 'y') ? Math.round(t * 12) : Math.round(t);
+    if (months < 1) return {err:'أقل مدة هي شهر واحد.'};
+    if (months > 600) return {err:'أقصى مدة في الحاسبة 600 شهر (50 سنة).'};
+    return {P:P, annual:annual, months:months};
+  }
+
+  function compute(P, annual, n){
+    var r = annual / 100 / 12;
+    var monthly, rows = [], bal = P, totalPay = 0, totalInt = 0;
+    if (r === 0) {
+      monthly = P / n;
+    } else {
+      var f = Math.pow(1 + r, n);
+      monthly = P * r * f / (f - 1);
+    }
+    var yearPay = 0, yearInt = 0, yearPrin = 0, yearRows = [];
+    for (var i = 1; i <= n; i++) {
+      var interest = bal * r;
+      var principal = monthly - interest;
+      if (i === n) { principal = bal; interest = monthly - principal; }
+      bal = bal - principal;
+      if (bal < 0.005) bal = 0;
+      totalPay += monthly; totalInt += interest;
+      yearPay += monthly; yearInt += interest; yearPrin += principal;
+      if (i % 12 === 0 || i === n) {
+        yearRows.push({year: Math.ceil(i / 12), pay: yearPay, interest: yearInt, principal: yearPrin, balance: bal});
+        yearPay = 0; yearInt = 0; yearPrin = 0;
+      }
+    }
+    return {monthly:monthly, totalPay:totalPay, totalInt:totalInt, rows:yearRows, r:r, f: (r === 0 ? 1 : Math.pow(1 + r, n))};
+  }
+
+  function render(){
+    var d = read();
+    var tbody = document.querySelector('#sched tbody');
+    var tfoot = document.querySelector('#sched tfoot');
+    if (d.err) {
+      errEl.textContent = d.err;
+      return;
+    }
+    errEl.textContent = '';
+    var c = compute(d.P, d.annual, d.months);
+    var years = d.months / 12;
+
+    document.getElementById('monthly').textContent = money(c.monthly);
+    document.getElementById('total').textContent = money(c.totalPay);
+    document.getElementById('interest').textContent = money(c.totalInt);
+    document.getElementById('termNote').textContent = 'على ' + d.months + ' شهر' +
+      (d.months % 12 === 0 ? ' (' + (d.months / 12) + (d.months === 12 ? ' سنة' : ' سنين') + ')' : '');
+    document.getElementById('interestPct').textContent =
+      'الفايدة لوحدها حوالي ' + nf(c.totalInt / d.P * 100, 1) + ' بالميّة من مبلغ القرض.';
+
+    var html = '';
+    for (var i = 0; i < c.rows.length; i++) {
+      var r0 = c.rows[i];
+      html += '<tr><td>' + r0.year + '</td><td>' + money(r0.interest) +
+              '</td><td>' + money(r0.principal) + '</td><td>' + money(r0.balance) + '</td></tr>';
+    }
+    tbody.innerHTML = html;
+    tfoot.innerHTML = '<tr><td>الإجمالي</td><td>' + money(c.totalInt) + '</td><td>' + money(d.P) +
+                      '</td><td>0.00</td></tr>';
+    document.getElementById('schedNote').textContent =
+      'الأرقام بالجنيه. كل سنة بتدفع 12 قسط، يعني ' + money(c.monthly * 12) +
+      ' جنيه في السنة. الباقي = اللي لسه عليك من مبلغ القرض في آخر السنة.';
+
+    var steps = [
+      ['(1) النسبة الشهرية = النسبة السنوية ÷ 12 ÷ 100',
+       d.annual + ' ÷ 12 ÷ 100 = ' + trim(c.r, 6)],
+      ['(2) معامل الفايدة = (1 + النسبة الشهرية) أس عدد الشهور',
+       '(1 + ' + trim(c.r, 6) + ') ^ ' + d.months + ' = ' + trim(c.f, 6)],
+      ['(3) القسط = المبلغ × النسبة الشهرية × معامل الفايدة ÷ (معامل الفايدة − 1)',
+       money(d.P) + ' × ' + trim(c.r, 6) + ' × ' + trim(c.f, 6) + ' ÷ (' + trim(c.f, 6) + ' − 1) = ' + money(c.monthly)],
+      ['(4) إجمالي المدفوع = القسط × عدد الشهور',
+       money(c.monthly) + ' × ' + d.months + ' = ' + money(c.totalPay)],
+      ['(5) إجمالي الفايدة = إجمالي المدفوع − مبلغ القرض',
+       money(c.totalPay) + ' − ' + money(d.P) + ' = ' + money(c.totalInt)]
+    ];
+    var m = '<p class="small" style="margin:0 0 10px">كل الأرقام بالجنيه، والكسور لأقرب قرش.</p>';
+    for (var k = 0; k < steps.length; k++) {
+      m += '<div class="step"><div class="lab">' + steps[k][0] + '</div><div class="eq">' + steps[k][1] + '</div></div>';
+    }
+    document.getElementById('math').innerHTML = m;
+    document.getElementById('amountHint').textContent = '= ' + money(d.P) + ' جنيه';
+
+    var flatInt = d.P * (d.annual / 100) * (d.months / 12);
+    var flatMonthly = (d.P + flatInt) / d.months;
+    document.getElementById('flatOut').innerHTML =
+      'بنفس المدخلات: القسط بالفلات <b>' + money(flatMonthly) + ' جنيه</b>، وإجمالي الفايدة <b>' + money(flatInt) +
+      ' جنيه</b>، يعني أغلى من الطريقة المتناقصة بحوالي <b>' + money(flatMonthly * d.months - c.totalPay) + ' جنيه</b> على المدة كلها.';
+  }
+
+  uM.addEventListener('click', function(){ if (unit !== 'm') setUnit('m'); });
+  uY.addEventListener('click', function(){ if (unit !== 'y') setUnit('y'); });
+
+  var chips = document.querySelectorAll('.chips button');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener('click', function(){
+      var mth = parseInt(this.getAttribute('data-months'), 10);
+      if (unit === 'y') { termEl.value = mth / 12; }
+      else { termEl.value = mth; }
+      render();
+    });
+  }
+
+  document.getElementById('calc').addEventListener('click', function(){
+    render();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    var out = document.getElementById('out');
+    if (out.scrollIntoView) out.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  [amountEl, rateEl, termEl].forEach(function(el){
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
